@@ -1,0 +1,7 @@
+*.exe
+*.dll
+*.bin
+*.sample
+*.zip
+.env
+__pycache__/

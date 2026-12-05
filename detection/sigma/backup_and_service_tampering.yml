@@ -1,0 +1,36 @@
+title: Ransomware Recovery Inhibition Commands
+id: 7a1d3c52-4f2b-4a8e-9c11-5d0b6e2f1a01
+status: experimental
+description: Detects shadow copy deletion, boot recovery disabling and backup catalog deletion commonly run before encryption
+author: Imran Gulam Kadir Khan - RedKross Research
+date: 2026/12/05
+tags:
+    - attack.impact
+    - attack.t1490
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    sel_vss:
+        CommandLine|contains|all:
+            - 'vssadmin'
+            - 'delete'
+            - 'shadows'
+    sel_wmic:
+        CommandLine|contains|all:
+            - 'shadowcopy'
+            - 'delete'
+    sel_bcd:
+        CommandLine|contains|all:
+            - 'bcdedit'
+            - 'recoveryenabled'
+            - 'no'
+    sel_wbadmin:
+        CommandLine|contains|all:
+            - 'wbadmin'
+            - 'delete'
+            - 'catalog'
+    condition: 1 of sel_*
+falsepositives:
+    - Legitimate backup administration (verify change ticket)
+level: high

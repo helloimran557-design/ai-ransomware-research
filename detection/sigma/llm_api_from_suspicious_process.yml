@@ -1,0 +1,26 @@
+title: Non-Standard Process Connecting to Local LLM API Port
+id: 2c9b8e47-1d63-4e0a-8f55-3b7a9c4d2e02
+status: experimental
+description: Detects network connections to the default Ollama port by processes that are not approved AI/dev tools. Possible LLM-driven malware calling a model.
+author: Imran Gulam Kadir Khan - RedKross Research
+date: 2026/12/05
+tags:
+    - attack.command_and_control
+    - attack.t1071.001
+logsource:
+    category: network_connection
+    product: windows
+detection:
+    selection:
+        DestinationPort: 11434
+        Initiated: 'true'
+    filter_approved:
+        Image|endswith:
+            - '\ollama.exe'
+            - '\ollama app.exe'
+            - '\Code.exe'
+            - '\python.exe'
+    condition: selection and not filter_approved
+falsepositives:
+    - Developers and approved AI tooling (extend the filter with your allow-list)
+level: medium

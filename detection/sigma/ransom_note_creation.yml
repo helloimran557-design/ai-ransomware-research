@@ -1,0 +1,23 @@
+title: Ransom Note File Creation
+id: 9d0e1b63-7c58-4f12-b4a9-6e2d8f1a5c04
+status: experimental
+description: Detects creation of common ransom note filenames
+author: Imran Gulam Kadir Khan - RedKross Research
+date: 2026/12/05
+tags:
+    - attack.impact
+    - attack.t1486
+logsource:
+    category: file_event
+    product: windows
+detection:
+    selection:
+        TargetFilename|endswith:
+            - 'README.txt'
+            - 'RESTORE-MY-FILES.txt'
+            - 'HOW_TO_DECRYPT.txt'
+            - 'DECRYPT_INSTRUCTIONS.txt'
+    condition: selection
+falsepositives:
+    - Legitimate README.txt files (tune with directory and process filters)
+level: low

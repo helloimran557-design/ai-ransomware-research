@@ -1,0 +1,24 @@
+title: Many Files Created With Same Unusual Extension By One Process
+id: 5e4f7a90-8b21-4c36-a7d8-1f9e0c3b4d03
+status: experimental
+description: Intended for a SIEM correlation (count > 100 per 1 minute per process). Detects mass file creation/rename with a new extension typical of encryptors.
+author: Imran Gulam Kadir Khan - RedKross Research
+date: 2026/12/05
+tags:
+    - attack.impact
+    - attack.t1486
+logsource:
+    category: file_event
+    product: windows
+detection:
+    selection:
+        TargetFilename|endswith:
+            - '.locked'
+            - '.encrypted'
+            - '.crypt'
+            - '.enc'
+    condition: selection | count(TargetFilename) by Image > 100
+    timeframe: 1m
+falsepositives:
+    - Legitimate encryption tools / backup software
+level: high
