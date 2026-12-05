@@ -1,6 +1,6 @@
 # AI-Enabled Ransomware: Defensive Research (RedKross Milestone Task 3)
 
-**Researcher:** Imran Gulam Kadir Khan (Student ID 01) | **Program:** Cybersecurity Malware Research Internship, RedKross Research Foundation
+**Researcher:** Imran Gulam Kadir Khan (Student ID 2401) | **Program:** Cybersecurity Malware Research Internship, RedKross Research Foundation
 
 > Ethics notice: this repository contains **analysis, detection content and safe simulations only**. It has no functional malware, no encryption/payload code, no credentials and no samples. All work was done on paper and in isolated lab context.
 
